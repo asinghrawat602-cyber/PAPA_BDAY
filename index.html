@@ -1,0 +1,660 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Birthday Surprise</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+ --gold:#e4bd70;
+ --purple:#a66cff;
+ --pink:#e36bce;
+ --blue:#638dff;
+ --bg:#080810;
+ --cream:#fff9ed;
+}
+
+body{
+ min-height:100vh;
+ background:var(--bg);
+ color:var(--cream);
+ font-family:Georgia,serif;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:25px;
+ overflow-x:hidden;
+ position:relative;
+}
+
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ background:
+ radial-gradient(circle at 15% 20%,#5421a044,transparent 35%),
+ radial-gradient(circle at 85% 80%,#a12a8240,transparent 35%),
+ radial-gradient(circle at 50% 50%,#243c8140,transparent 45%);
+ background-size:200% 200%;
+ animation:gradientMove 12s ease infinite;
+ pointer-events:none;
+}
+
+@keyframes gradientMove{
+ 0%{background-position:0% 50%}
+ 50%{background-position:100% 50%}
+ 100%{background-position:0% 50%}
+}
+
+.grid{
+ position:fixed;
+ inset:0;
+ background-image:
+ linear-gradient(#ffffff08 1px,transparent 1px),
+ linear-gradient(90deg,#ffffff08 1px,transparent 1px);
+ background-size:45px 45px;
+ mask-image:linear-gradient(to bottom,black,transparent);
+ pointer-events:none;
+}
+
+.orb{
+ position:fixed;
+ width:260px;
+ height:260px;
+ border-radius:50%;
+ filter:blur(90px);
+ opacity:.3;
+ animation:floatOrb 12s ease-in-out infinite alternate;
+ pointer-events:none;
+}
+
+.orb.one{background:#8b36ff;top:-90px;left:-80px}
+.orb.two{background:#e13fae;bottom:-100px;right:-70px;animation-delay:3s}
+.orb.three{background:#356bff;top:40%;right:20%;animation-delay:6s}
+
+@keyframes floatOrb{
+ from{transform:translate(0,0) scale(1)}
+ to{transform:translate(100px,70px) scale(1.4)}
+}
+
+#floating{
+ position:fixed;
+ inset:0;
+ overflow:hidden;
+ pointer-events:none;
+ z-index:1;
+}
+
+.float-emoji{
+ position:absolute;
+ bottom:-60px;
+ animation:emojiFloat linear infinite;
+ opacity:.65;
+ font-size:24px;
+}
+
+@keyframes emojiFloat{
+ 0%{transform:translateY(0) rotate(0deg);opacity:0}
+ 15%{opacity:.7}
+ 85%{opacity:.6}
+ 100%{transform:translateY(-115vh) rotate(360deg);opacity:0}
+}
+
+.screen{
+ display:none;
+ position:relative;
+ z-index:2;
+ width:100%;
+ max-width:720px;
+ text-align:center;
+ padding:45px 25px;
+ border:1px solid #b58bff45;
+ border-radius:22px;
+ background:rgba(15,14,27,.82);
+ backdrop-filter:blur(18px);
+ box-shadow:0 0 65px #8c45ff18,0 0 100px #e34ab310;
+ animation:appear .65s ease;
+}
+
+.screen.active{display:block}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(18px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.eyebrow{
+ color:var(--gold);
+ letter-spacing:5px;
+ font-family:Arial,sans-serif;
+ font-size:11px;
+ text-transform:uppercase;
+ margin-bottom:24px;
+}
+
+h1{
+ font-size:clamp(38px,8vw,67px);
+ line-height:1.12;
+ font-weight:normal;
+ margin-bottom:20px;
+}
+
+h2{
+ font-size:clamp(30px,6vw,44px);
+ font-weight:normal;
+ margin-bottom:16px;
+}
+
+.gold{
+ background:linear-gradient(90deg,#e8c57d,#d78aff,#7fa5ff,#e8c57d);
+ background-size:250% auto;
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+ animation:shimmer 5s linear infinite;
+}
+
+@keyframes shimmer{
+ to{background-position:250% center}
+}
+
+p{
+ color:#bcb7ca;
+ line-height:1.8;
+ font-size:16px;
+}
+
+.ornament{
+ color:var(--gold);
+ font-size:28px;
+ margin:22px 0;
+ animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+ from{opacity:.5;transform:scale(.9)}
+ to{opacity:1;transform:scale(1.1)}
+}
+
+button{
+ border:1px solid var(--gold);
+ border-radius:9px;
+ background:linear-gradient(110deg,#e4bd70,#bd85e9,#779dff);
+ background-size:200% auto;
+ color:#100d18;
+ padding:15px 28px;
+ font-size:12px;
+ letter-spacing:2px;
+ text-transform:uppercase;
+ cursor:pointer;
+ margin-top:25px;
+ transition:.3s;
+ font-weight:bold;
+}
+
+button:hover{
+ background-position:right center;
+ transform:translateY(-3px);
+ box-shadow:0 0 25px #b58bff65;
+}
+
+.question-card{
+ width:100%;
+ max-width:500px;
+ margin:28px auto 0;
+ padding:32px 26px;
+ border:1px solid #b58bff50;
+ border-radius:15px;
+ background:rgba(255,255,255,.035);
+}
+
+.progress{
+ display:flex;
+ justify-content:center;
+ gap:9px;
+ margin-bottom:28px;
+}
+
+.progress span{
+ height:4px;
+ width:42px;
+ border-radius:10px;
+ background:#514765;
+}
+
+.progress span.done{
+ background:linear-gradient(90deg,#d6ad65,#b67bff);
+}
+
+label{
+ display:block;
+ color:var(--gold);
+ font-size:12px;
+ letter-spacing:2px;
+ text-transform:uppercase;
+ margin:20px 0 12px;
+ font-family:Arial,sans-serif;
+}
+
+input,select{
+ width:100%;
+ padding:15px;
+ border:1px solid #75628e;
+ border-radius:8px;
+ background:#171525;
+ color:white;
+ font-size:17px;
+ outline:none;
+ font-family:Arial,sans-serif;
+}
+
+input:focus,select:focus{
+ border-color:#c58aff;
+ box-shadow:0 0 15px #a66cff35;
+}
+
+.message{
+ min-height:28px;
+ margin-top:16px;
+ color:#ff9d9d;
+ font-family:Arial,sans-serif;
+ font-size:14px;
+}
+
+.game-board{
+ display:grid;
+ grid-template-columns:repeat(3,90px);
+ gap:9px;
+ justify-content:center;
+ margin:28px auto;
+}
+
+.cell{
+ width:90px;
+ height:90px;
+ margin:0;
+ padding:0;
+ font-size:38px;
+ border-radius:10px;
+ background:#1d1a2d;
+ color:var(--gold);
+ border:1px solid #8065aa;
+}
+
+.cell:hover{
+ background:#302444;
+ transform:none;
+}
+
+.game-info{
+ margin-top:14px;
+ color:var(--gold);
+ font-family:Arial,sans-serif;
+ font-size:14px;
+}
+
+.letter{
+ max-width:620px;
+ margin:25px auto;
+ padding:32px;
+ border:1px solid #a66cff50;
+ border-radius:14px;
+ background:rgba(255,255,255,.035);
+ text-align:left;
+}
+
+.letter p{
+ margin-bottom:17px;
+ font-size:17px;
+ color:#e5ddf3;
+}
+
+.signature{
+ color:var(--gold);
+ font-size:24px;
+ margin-top:25px;
+ font-style:italic;
+}
+
+#fireworks{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ overflow:hidden;
+ z-index:5;
+}
+
+.spark{
+ position:absolute;
+ width:7px;
+ height:7px;
+ border-radius:50%;
+ animation:burst 1.5s ease-out forwards;
+}
+
+@keyframes burst{
+ 0%{transform:translate(0,0) scale(1);opacity:1}
+ 100%{transform:translate(var(--x),var(--y)) scale(.1);opacity:0}
+}
+
+.small-note{
+ font-size:12px;
+ color:#9f95b4;
+ margin-top:15px;
+ font-family:Arial,sans-serif;
+}
+
+@media(max-width:450px){
+ .screen{padding:35px 17px}
+ .question-card{padding:25px 18px}
+ .game-board{grid-template-columns:repeat(3,75px)}
+ .cell{width:75px;height:75px}
+ .letter{padding:23px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="grid"></div>
+<div class="orb one"></div>
+<div class="orb two"></div>
+<div class="orb three"></div>
+<div id="floating"></div>
+<div id="fireworks"></div>
+
+<!-- WELCOME -->
+<section class="screen active" id="welcome">
+ <div class="eyebrow">A little surprise awaits</div>
+ <div class="ornament">✦ ✨ ✦</div>
+ <h1>For Someone<br><span class="gold">Very Special</span></h1>
+ <p>
+  There's something waiting for you.<br>
+  But first, three little questions!
+ </p>
+ <button onclick="showScreen('question1')">Let's Begin ✦</button>
+</section>
+
+<!-- NAME -->
+<section class="screen" id="question1">
+ <div class="eyebrow">Question 01 of 03</div>
+ <h2>What is your <span class="gold">name?</span></h2>
+ <p>Let's start with something simple.</p>
+ <div class="question-card">
+  <div class="progress"><span class="done"></span><span></span><span></span></div>
+  <label for="nameAnswer">Enter your full name</label>
+  <input id="nameAnswer" type="text" placeholder="Type your name" autocomplete="off">
+  <div class="message" id="nameMessage"></div>
+  <button onclick="checkName()">Continue</button>
+ </div>
+</section>
+
+<!-- DATE -->
+<section class="screen" id="question2">
+ <div class="eyebrow">Question 02 of 03</div>
+ <h2>When is your <span class="gold">birthday?</span></h2>
+ <p>Enter your complete date of birth.</p>
+ <div class="question-card">
+  <div class="progress"><span class="done"></span><span class="done"></span><span></span></div>
+  <label for="dateAnswer">Your date of birth</label>
+  <input id="dateAnswer" type="date">
+  <div class="message" id="dateMessage"></div>
+  <button onclick="checkDate()">Continue</button>
+ </div>
+</section>
+
+<!-- COLOUR -->
+<section class="screen" id="question3">
+ <div class="eyebrow">Question 03 of 03</div>
+ <h2>Your favourite <span class="gold">colour?</span></h2>
+ <p>One last question before your surprise.</p>
+ <div class="question-card">
+  <div class="progress"><span class="done"></span><span class="done"></span><span class="done"></span></div>
+  <label for="colourAnswer">Choose your favourite colour</label>
+  <select id="colourAnswer">
+   <option value="">Select a colour</option>
+   <option value="black">Black</option>
+   <option value="white">White</option>
+   <option value="blue">Blue</option>
+   <option value="red">Red</option>
+   <option value="green">Green</option>
+   <option value="purple">Purple</option>
+   <option value="gold">Gold</option>
+   <option value="other">Other</option>
+  </select>
+  <div class="message" id="colourMessage"></div>
+  <button onclick="checkColour()">Continue ✨</button>
+ </div>
+</section>
+
+<!-- GAME -->
+<section class="screen" id="game">
+ <div class="eyebrow">A little challenge</div>
+ <h2>One Last <span class="gold">Game</span></h2>
+ <p>You are <span class="gold">O</span> and Papa is <span class="gold">X</span>.</p>
+
+ <div class="game-board">
+  <button class="cell" onclick="play(0)"></button>
+  <button class="cell" onclick="play(1)"></button>
+  <button class="cell" onclick="play(2)"></button>
+  <button class="cell" onclick="play(3)"></button>
+  <button class="cell" onclick="play(4)"></button>
+  <button class="cell" onclick="play(5)"></button>
+  <button class="cell" onclick="play(6)"></button>
+  <button class="cell" onclick="play(7)"></button>
+  <button class="cell" onclick="play(8)"></button>
+ </div>
+
+ <div class="game-info" id="gameInfo">Your turn — O</div>
+ <p class="small-note">Papa needs to win as X to unlock the surprise!</p>
+</section>
+
+<!-- BIRTHDAY MESSAGE -->
+<section class="screen" id="reveal">
+ <div class="eyebrow">A little something for you</div>
+ <div class="ornament">✦ ✨ ✦</div>
+ <h1>Happy <span class="gold">44th</span><br>Birthday Papa!</h1>
+
+ <div class="letter">
+  <p>Dear Papa,</p>
+  <p>
+   Happy Birthday! I just want to tell you how much you mean to me.
+   Thank you for always working hard, supporting me, and doing so much
+   for our family.
+  </p>
+  <p>
+   I know you are busy with your work, but you still make time for us.
+   I really admire you, and I hope I can make you proud one day.
+  </p>
+  <p>
+   I wanted to do something special for your birthday.
+   I hope this little surprise makes you happy.
+  </p>
+  <p>
+   I wish you lots of happiness, good health, success, and many more
+   amazing birthdays.
+  </p>
+  <p>Love you, Papa. ❤️</p>
+  <div class="signature">Your son</div>
+ </div>
+
+ <button onclick="showScreen('final');celebrate()">Click to Celebrate ✨</button>
+</section>
+
+<!-- FINAL -->
+<section class="screen" id="final">
+ <div class="eyebrow">A day worth celebrating</div>
+ <div class="ornament">🎉 ✨ 🎂</div>
+ <h1>HAPPY BIRTHDAY<br><span class="gold">PAPA!</span></h1>
+ <p>
+  To the best Papa — thank you for everything.<br>
+  Here's to another wonderful year!
+ </p>
+ <div class="ornament">❤️</div>
+ <h2 class="gold">With lots of love</h2>
+ <p>From your son</p>
+ <button onclick="celebrate()">Celebrate Again 🎉</button>
+</section>
+
+<script>
+// FLOATING EMOJIS
+const floating=document.getElementById("floating");
+const emojis=["✨","⭐","💫","🎈","🎉","❤️","🌟","🎂"];
+
+for(let i=0;i<28;i++){
+ const e=document.createElement("div");
+ e.className="float-emoji";
+ e.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+ e.style.left=Math.random()*100+"%";
+ e.style.animationDuration=(9+Math.random()*13)+"s";
+ e.style.animationDelay=(-Math.random()*20)+"s";
+ e.style.fontSize=(15+Math.random()*18)+"px";
+ floating.appendChild(e);
+}
+
+function showScreen(id){
+ document.querySelectorAll(".screen").forEach(screen=>{
+  screen.classList.remove("active");
+ });
+ document.getElementById(id).classList.add("active");
+}
+
+// QUESTION 1
+function checkName(){
+ const answer=document.getElementById("nameAnswer").value.trim();
+ const correct="Bhopal Singh Rawat";
+
+ if(answer.toLowerCase()===correct.toLowerCase()){
+  document.getElementById("nameMessage").textContent="";
+  showScreen("question2");
+ }else{
+  document.getElementById("nameMessage").textContent="Incorrect name. Try again!";
+ }
+}
+
+// QUESTION 2
+function checkDate(){
+ const answer=document.getElementById("dateAnswer").value;
+ const correct="1982-11-29";
+
+ if(answer===correct){
+  document.getElementById("dateMessage").textContent="";
+  showScreen("question3");
+ }else{
+  document.getElementById("dateMessage").textContent="Incorrect date of birth. Try again!";
+ }
+}
+
+// QUESTION 3
+function checkColour(){
+ const answer=document.getElementById("colourAnswer").value;
+
+ if(answer==="black"){
+  document.getElementById("colourMessage").textContent="";
+  showScreen("game");
+ }else{
+  document.getElementById("colourMessage").textContent="Incorrect colour. Try again!";
+ }
+}
+
+// TIC TAC TOE
+let cells=["","","","","","","","",""];
+let current="O";
+let gameOver=false;
+
+const winningLines=[
+ [0,1,2],[3,4,5],[6,7,8],
+ [0,3,6],[1,4,7],[2,5,8],
+ [0,4,8],[2,4,6]
+];
+
+function play(index){
+ if(gameOver||cells[index]!=="")return;
+
+ cells[index]=current;
+ drawBoard();
+
+ if(hasWon(current)){
+  gameOver=true;
+
+  if(current==="X"){
+   document.getElementById("gameInfo").textContent="Papa wins! 🎉";
+   setTimeout(()=>showScreen("reveal"),1300);
+  }else{
+   document.getElementById("gameInfo").textContent="You won! Play again!";
+   setTimeout(resetGame,1200);
+  }
+  return;
+ }
+
+ if(cells.every(cell=>cell!=="")){
+  gameOver=true;
+  document.getElementById("gameInfo").textContent="It's a draw! Try again.";
+  setTimeout(resetGame,1200);
+  return;
+ }
+
+ current=current==="O"?"X":"O";
+ document.getElementById("gameInfo").textContent=
+  current==="O"?"Your turn — O":"Papa's turn — X";
+}
+
+function hasWon(player){
+ return winningLines.some(line=>
+  line.every(index=>cells[index]===player)
+ );
+}
+
+function drawBoard(){
+ document.querySelectorAll(".cell").forEach((button,index)=>{
+  button.textContent=cells[index];
+  button.style.color=cells[index]==="X"?"#e5c78c":"#c69aff";
+ });
+}
+
+function resetGame(){
+ cells=["","","","","","","","",""];
+ current="O";
+ gameOver=false;
+ drawBoard();
+ document.getElementById("gameInfo").textContent="Your turn — O";
+}
+
+// FIREWORKS
+function celebrate(){
+ const container=document.getElementById("fireworks");
+ const colours=["#e7bd70","#ffffff","#c49bdf","#e8a0a0","#789cff"];
+
+ for(let burst=0;burst<9;burst++){
+  setTimeout(()=>{
+   const centerX=Math.random()*window.innerWidth;
+   const centerY=Math.random()*window.innerHeight*.7;
+
+   for(let i=0;i<28;i++){
+    const spark=document.createElement("span");
+    spark.className="spark";
+
+    const angle=(Math.PI*2*i)/28;
+    const distance=60+Math.random()*150;
+
+    spark.style.left=centerX+"px";
+    spark.style.top=centerY+"px";
+    spark.style.background=colours[Math.floor(Math.random()*colours.length)];
+    spark.style.boxShadow="0 0 10px "+spark.style.background;
+    spark.style.setProperty("--x",Math.cos(angle)*distance+"px");
+    spark.style.setProperty("--y",Math.sin(angle)*distance+"px");
+
+    container.appendChild(spark);
+    setTimeout(()=>spark.remove(),1600);
+   }
+  },burst*350);
+ }
+}
+</script>
+
+</body>
+</html>
